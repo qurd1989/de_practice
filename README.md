@@ -12,9 +12,10 @@ This repository is a practical learning portfolio for data engineering. It combi
 
 ## Getting started
 
-```powershell
+```bash
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
+.\.venv\Scripts\Activate.ps1   # Windows (PowerShell)
+source .venv/bin/activate     # macOS / Linux
 pip install -r requirements.txt
 ```
 
