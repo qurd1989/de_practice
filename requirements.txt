@@ -1,0 +1,5 @@
+aiohttp>=3.9
+Faker>=24.0
+pandas>=2.0
+requests>=2.31
+yfinance>=0.2
