@@ -39,3 +39,24 @@ FROM source_accts s
 FULL JOIN warehouse_accts w ON s.acct_id = w.acct_id
 WHERE s.acct_id IS NULL OR w.acct_id IS NULL;
 -- source_id 101 = missing in warehouse; warehouse_id 104 = extra in warehouse.
+
+-- section 3: cross join
+
+-- grid of every customer x every txn type, then left join the real counts
+-- cross join has no ON. left join fills real counts, zero where nothing happened
+SELECT c.first_name, tt.txn_type, COUNT(t.transaction_id) AS cnt
+FROM customers c
+CROSS JOIN txn_types tt
+LEFT JOIN transactions t
+  ON t.customer_id = c.customer_id AND t.transaction_type = tt.txn_type
+GROUP BY c.first_name, tt.txn_type
+ORDER BY c.first_name, tt.txn_type;
+
+-- section 4: self join
+
+-- employee next to manager, same table read twice (aliases e and m)
+-- ON compares e.manager_id with m.emp_id, two different copies
+-- left join so the top person (no manager) doesn't disappear
+SELECT e.name AS employee, m.name AS manager
+FROM employees e
+LEFT JOIN employees m ON e.manager_id = m.emp_id;

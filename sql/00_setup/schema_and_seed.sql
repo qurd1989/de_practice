@@ -6,6 +6,8 @@ DROP TABLE IF EXISTS transactions;
 DROP TABLE IF EXISTS customers;
 DROP TABLE IF EXISTS source_accts;
 DROP TABLE IF EXISTS warehouse_accts;
+DROP TABLE IF EXISTS txn_types;
+DROP TABLE IF EXISTS employees;
 
 CREATE TABLE customers (
     customer_id  INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
