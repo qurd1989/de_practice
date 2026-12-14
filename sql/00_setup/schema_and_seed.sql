@@ -16,7 +16,7 @@ CREATE TABLE customers (
     email        VARCHAR(100) NOT NULL UNIQUE,
     created_at   TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
-CREATE TABLE txn_types (txn_type VARCHAR(20));
+
 CREATE TABLE transactions (
     transaction_id    INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     customer_id       INT           NOT NULL REFERENCES customers(customer_id),
@@ -24,7 +24,6 @@ CREATE TABLE transactions (
     transaction_type  VARCHAR(20)   NOT NULL,
     transaction_date  TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
-CREATE TABLE employees (emp_id INT PRIMARY KEY, name VARCHAR(50), manager_id INT);
 
 -- Reconciliation practice tables (FULL JOIN lesson)
 CREATE TABLE source_accts    (acct_id INT, balance NUMERIC(12,2));
@@ -37,8 +36,7 @@ INSERT INTO customers (first_name, last_name, email) VALUES
   ('James', 'Test', 'james@example.com'),
   ('Priya', 'Test', 'priya@example.com'),
   ('Nora',  'Test', 'nora@example.com');
-INSERT INTO txn_types VALUES ('deposit'), ('withdrawal');
-INSERT INTO employees VALUES (1,'Anna',NULL),(2,'Ben',1),(3,'Cara',1),(4,'Dan',2);
+
 INSERT INTO transactions (customer_id, amount, transaction_type) VALUES
   (1,  500.00, 'deposit'),
   (1,  120.50, 'withdrawal'),
@@ -52,3 +50,9 @@ INSERT INTO transactions (customer_id, amount, transaction_type) VALUES
 
 INSERT INTO source_accts    VALUES (101, 500.00), (102, 800.00), (103, 50.00);
 INSERT INTO warehouse_accts VALUES (102, 800.00), (103, 50.00), (104, 999.00);
+-- helper tables used in the join lessons
+CREATE TABLE txn_types (txn_type VARCHAR(20));
+INSERT INTO txn_types VALUES ('deposit'), ('withdrawal');
+
+CREATE TABLE employees (emp_id INT PRIMARY KEY, name VARCHAR(50), manager_id INT);
+INSERT INTO employees VALUES (1,'Anna',NULL),(2,'Ben',1),(3,'Cara',1),(4,'Dan',2);
