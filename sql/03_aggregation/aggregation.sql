@@ -28,3 +28,19 @@ ORDER BY c.first_name, t.transaction_type;
 
 -- note: sum treats withdrawals as positive, so this is not a real balance :)
 -- fix later with CASE (functions lesson)
+
+-- 5. count per customer, nora shows 0 (left join keeps her)
+-- count the t column, not *, otherwise her null row gets counted as 1
+SELECT c.first_name, COUNT(t.transaction_id)
+FROM customers c
+LEFT JOIN transactions t ON c.customer_id = t.customer_id
+GROUP BY c.customer_id, c.first_name
+ORDER BY c.first_name;
+
+-- 6. having filters groups after counting. where runs before group by
+-- customers with more than 2 transactions (priya and sofia)
+SELECT c.first_name, COUNT(t.transaction_id)
+FROM customers c
+LEFT JOIN transactions t ON c.customer_id = t.customer_id
+GROUP BY c.customer_id, c.first_name
+HAVING COUNT(t.transaction_id) > 2;
