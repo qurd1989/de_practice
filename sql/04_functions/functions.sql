@@ -61,3 +61,47 @@ FROM customers c
 LEFT JOIN transactions t ON c.customer_id = t.customer_id
 GROUP BY c.customer_id, c.first_name
 ORDER BY c.first_name;
+-- nullif: gives null when the two values are equal. opposite of coalesce
+
+-- 9. safe division. 0 becomes null so no crash (returns null)
+SELECT 10 / NULLIF(0, 0);
+
+-- 10. -1 means "no value" here. nullif makes it null so avg skips it (15)
+SELECT AVG(NULLIF(x, -1)) FROM (VALUES (10), (20), (-1)) AS t(x);
+
+-- 11. withdrawal percent per customer. nullif saves nora (0 transactions)
+-- * 100.0 so we dont lose decimals
+SELECT c.first_name,
+       SUM(CASE WHEN t.transaction_type = 'withdrawal' THEN 1 ELSE 0 END) * 100.0
+         / NULLIF(COUNT(t.transaction_id), 0) AS withdrawal_pct
+FROM customers c
+LEFT JOIN transactions t ON c.customer_id = t.customer_id
+GROUP BY c.customer_id, c.first_name
+ORDER BY c.first_name;
+
+-- 12. all three together: coalesce + case + nullif
+-- case with no else gives null, sum and count skip nulls, so case works like a filter
+SELECT c.first_name,
+       COALESCE(SUM(CASE WHEN t.transaction_type = 'deposit' THEN t.amount END), 0) AS deposits,
+       COALESCE(SUM(CASE WHEN t.transaction_type = 'withdrawal' THEN t.amount END), 0) AS withdrawals,
+       100.0 * COUNT(CASE WHEN t.transaction_type = 'withdrawal' THEN 1 END)
+             / NULLIF(COUNT(t.transaction_id), 0) AS withdrawal_pct
+FROM customers c
+LEFT JOIN transactions t ON c.customer_id = t.customer_id
+GROUP BY c.customer_id, c.first_name
+ORDER BY c.first_name;
+
+-- text functions
+
+-- 13. upper, lower, concat. the ' ' is its own piece of text, without it: sofiamartinez
+SELECT UPPER('sofia'), LOWER('SOFIA'), CONCAT('sofia', ' ', 'martinez');
+
+-- 14. concat skips nulls, || returns null if any piece is null
+SELECT CONCAT('Sofia', ' ', NULL) AS with_concat,
+       'Sofia' || ' ' || NULL AS with_pipes;
+
+-- 15. profile a column. count(*) = all rows, count(col) skips nulls
+SELECT COUNT(*) AS total_rows,
+       COUNT(last_name) AS has_last_name,
+       COUNT(*) - COUNT(last_name) AS missing
+FROM customers;
