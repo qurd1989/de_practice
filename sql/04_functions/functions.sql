@@ -36,7 +36,7 @@ SELECT transaction_id, amount,
        END AS direction
 FROM transactions;
 
--- 6. tiers. watch > vs >=, order matters, no else = null
+-- 6. tiers. watch >= vs >, order matters, else handles the remaining rows
 SELECT transaction_id, amount,
        CASE
          WHEN amount >= 1000 THEN 'large'
