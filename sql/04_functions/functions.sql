@@ -104,4 +104,4 @@ SELECT CONCAT('Sofia', ' ', NULL) AS with_concat,
 SELECT COUNT(*) AS total_rows,
        COUNT(last_name) AS has_last_name,
        COUNT(*) - COUNT(last_name) AS missing
-FROM customers;
+FROM (VALUES ('Test'), (NULL)) AS sample_customers(last_name);
