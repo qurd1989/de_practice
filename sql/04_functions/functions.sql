@@ -61,7 +61,7 @@ FROM customers c
 LEFT JOIN transactions t ON c.customer_id = t.customer_id
 GROUP BY c.customer_id, c.first_name
 ORDER BY c.first_name;
--- nullif: gives null when the two values are equal. opposite of coalesce
+-- nullif: returns null when the two values are equal; useful for turning sentinel values or zero denominators into null
 
 -- 9. safe division. 0 becomes null so no crash (returns null)
 SELECT 10 / NULLIF(0, 0);
