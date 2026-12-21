@@ -29,7 +29,6 @@ FROM (VALUES (10), (20), (NULL)) AS t(x);
 -- 5. label each txn. first true when wins
 SELECT transaction_id, amount,
        CASE
-         WHEN transaction_type IS NULL THEN 'missing'
          WHEN transaction_type = 'deposit' THEN 'in'
          WHEN transaction_type = 'withdrawal' THEN 'out'
          ELSE 'other'
