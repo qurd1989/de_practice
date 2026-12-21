@@ -47,7 +47,7 @@ FROM transactions;
 
 -- 7. real balance. deposits add, withdrawals subtract
 SELECT c.first_name,
-       SUM(CASE WHEN t.transaction_type = 'deposit' THEN t.amount ELSE -t.amount END) AS balance
+       SUM(CASE WHEN t.transaction_type = 'deposit' THEN t.amount WHEN t.transaction_type = 'withdrawal' THEN -t.amount ELSE 0 END) AS balance
 FROM customers c
 JOIN transactions t ON c.customer_id = t.customer_id
 GROUP BY c.customer_id, c.first_name
