@@ -105,3 +105,31 @@ SELECT COUNT(*) AS total_rows,
        COUNT(last_name) AS has_last_name,
        COUNT(*) - COUNT(last_name) AS missing
 FROM (VALUES ('Test'), (NULL)) AS sample_customers(last_name);
+
+-- text cleanup: length, substring, trim, hidden spaces
+
+-- 16. length counts every char, spaces too. 9 raw, 5 trimmed
+SELECT LENGTH('  Sofia  ') AS len_raw,
+       LENGTH(TRIM('  Sofia  ')) AS len_trimmed;
+
+-- 17. substring(text, start, count). start at 1, not 0
+SELECT SUBSTRING('ACCT-12345', 1, 4) AS first_four;
+
+-- 18. find values with hidden spaces. length changes after trim
+SELECT x
+FROM (VALUES ('Sofia'), ('  Sofia  '), ('James ')) AS t(x)
+WHERE LENGTH(x) <> LENGTH(TRIM(x));
+
+-- 19. = checks every char so trailing space breaks it. returns false
+SELECT 'James ' = 'James' AS is_equal;
+
+-- 20. trim both sides in the join so padded james still matches (2 rows)
+SELECT c.name, b.amount
+FROM (VALUES ('James '), ('Sofia')) AS c(name)
+JOIN (VALUES ('James', 100), ('Sofia', 200)) AS b(name, amount)
+  ON TRIM(c.name) = TRIM(b.name);
+
+-- 21. -1 placeholder skews the avg. 23 without nullif, 35 with it
+SELECT AVG(age) AS wrong_avg,
+       AVG(NULLIF(age, -1)) AS clean_avg
+FROM (VALUES (30), (40), (-1)) AS t(age);
