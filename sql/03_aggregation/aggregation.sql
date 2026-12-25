@@ -44,3 +44,13 @@ FROM customers c
 LEFT JOIN transactions t ON c.customer_id = t.customer_id
 GROUP BY c.customer_id, c.first_name
 HAVING COUNT(t.transaction_id) > 2;
+
+-- 7. deposits and withdrawals as two columns per customer (pivot with conditional counts)
+-- left join keeps nora, case gives null when the type doesn't match, count skips nulls so she gets 0
+SELECT c.first_name,
+       COUNT(CASE WHEN t.transaction_type = 'deposit' THEN 1 END) AS deposits,
+       COUNT(CASE WHEN t.transaction_type = 'withdrawal' THEN 1 END) AS withdrawals
+FROM customers c
+LEFT JOIN transactions t ON c.customer_id = t.customer_id
+GROUP BY c.customer_id, c.first_name
+ORDER BY c.first_name;
