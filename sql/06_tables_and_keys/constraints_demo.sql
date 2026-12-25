@@ -18,7 +18,7 @@ INSERT INTO demo_accounts VALUES (1, 'Sofia');
 -- on delete cascade: deleting the account deletes its payments too
 CREATE TABLE demo_payments (
     payment_id INTEGER PRIMARY KEY,
-    account_id INTEGER REFERENCES demo_accounts (account_id) ON DELETE CASCADE,
+    account_id INTEGER NOT NULL REFERENCES demo_accounts (account_id) ON DELETE CASCADE,
     amount NUMERIC(10,2)
 );
 INSERT INTO demo_payments VALUES (1, 1, 100.00);
