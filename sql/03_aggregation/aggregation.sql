@@ -54,3 +54,15 @@ FROM customers c
 LEFT JOIN transactions t ON c.customer_id = t.customer_id
 GROUP BY c.customer_id, c.first_name
 ORDER BY c.first_name;
+
+
+-- 8. total withdrawals per customer, 0 for customers with none
+-- type filter lives in the on clause so the left join keeps every customer
+SELECT c.first_name,
+       COALESCE(SUM(t.amount), 0) AS total_withdrawn
+FROM customers c
+LEFT JOIN transactions t
+       ON c.customer_id = t.customer_id
+      AND t.transaction_type = 'withdrawal'
+GROUP BY c.customer_id, c.first_name
+ORDER BY c.first_name;
